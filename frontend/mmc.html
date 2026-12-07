@@ -24,15 +24,15 @@
       }
     })();
   </script>
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/vendor/bootstrap.min.css">
-  <link rel="stylesheet" href="/styles.css">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="vendor/bootstrap.min.css">
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body class="mmc-page">
   <div class="app-shell">
     <nav class="navbar navbar-expand-lg app-navbar sticky-top" aria-label="Navegación principal">
       <div class="container">
-        <a class="navbar-brand" href="/" aria-label="Simulab, inicio">
+        <a class="navbar-brand" href="inicio.html" aria-label="Simulab, inicio">
           <span class="brand-mark" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none">
               <path d="M4 11 12 4l8 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
@@ -45,9 +45,10 @@
           </span>
         </a>
         <div class="module-switch" role="group" aria-label="Cambiar entre módulos">
-          <a class="module-badge module-badge-button" href="/modelos-de-colas" title="Cambiar al módulo de un servidor">Un servidor</a>
+          <a class="module-badge module-badge-button" href="index.html" title="Cambiar al módulo de un servidor">Un servidor</a>
           <span class="module-badge module-badge-current" aria-current="page">Varios servidores</span>
-          <a class="module-badge module-badge-button" href="/simulacion-montecarlo" title="Cambiar al módulo de simulación Monte Carlo">Monte Carlo</a>
+          <a class="module-badge module-badge-button" href="montecarlo.html" title="Cambiar al módulo de simulación Monte Carlo">Monte Carlo</a>
+          <a class="module-badge module-badge-button" href="restaurante.html" title="Abrir simulación del restaurante vista de dron">Restaurante</a>
         </div>
         <div class="d-flex align-items-center gap-2 ms-auto">
           <button type="button" class="btn-guia" id="btnGuiaMMC" data-bs-toggle="modal" data-bs-target="#guiaMMC" aria-label="Abrir guía para llenar los campos de M/M/c">
@@ -490,7 +491,7 @@
                 <div class="history-header">
                   <div>
                     <h3>Cálculos recientes</h3>
-                    <p id="historialInfo">Los resultados M/M/c se guardan automáticamente en SQLite.</p>
+                    <p id="historialInfo">Los resultados M/M/c se guardan localmente en el navegador.</p>
                   </div>
                   <button type="button" class="btn btn-sm btn-outline-secondary" id="btnRefrescarHistorial">
                     <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5M6.1 9a7 7 0 0 1 11.4-2L20 12M4 12l2.5 5a7 7 0 0 0 11.4-2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -663,11 +664,12 @@
     </div>
   </div>
 
-  <script src="/vendor/bootstrap.bundle.min.js"></script>
-  <script src="/vendor/chart.umd.min.js"></script>
-  <script src="/vendor/jspdf.umd.min.js"></script>
-  <script src="/vendor/jspdf.plugin.autotable.min.js"></script>
-  <script src="/theme.js"></script>
-  <script src="/mmc.js"></script>
+  <script src="vendor/bootstrap.bundle.min.js"></script>
+  <script src="vendor/chart.umd.min.js"></script>
+  <script src="vendor/jspdf.umd.min.js"></script>
+  <script src="vendor/jspdf.plugin.autotable.min.js"></script>
+  <script src="theme.js"></script>
+  <script src="local-engine.js"></script>
+  <script src="mmc.js"></script>
 </body>
 </html>

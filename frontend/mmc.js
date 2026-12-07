@@ -308,46 +308,18 @@
      ======================================================================== */
 
   async function apiFetch(ruta, opciones = {}) {
-    const { method = "GET", body = null, timeout = 30000 } = opciones;
-    const controlador = new AbortController();
-    const temporizador = window.setTimeout(() => controlador.abort(), timeout);
-
+    if (!window.SimulabLocal || typeof window.SimulabLocal.request !== "function") {
+      throw new ApiError("El motor local de cálculo no está disponible.");
+    }
     try {
-      const respuesta = await fetch(`${API_BASE}${ruta}`, {
-        method,
-        headers: body ? { "Content-Type": "application/json" } : undefined,
-        body: body ? JSON.stringify(body) : undefined,
-        signal: controlador.signal,
-      });
-
-      let datos = null;
-      try {
-        datos = await respuesta.json();
-      } catch {
-        datos = null;
-      }
-
-      if (!respuesta.ok) {
-        throw new ApiError(
-          datos?.error || `El servidor respondió con el código ${respuesta.status}.`,
-          datos?.campo || null,
-          respuesta.status
-        );
-      }
-      if (!datos) {
-        throw new ApiError("El servidor devolvió una respuesta vacía o no válida.");
-      }
-      return datos;
+      return await window.SimulabLocal.request(ruta, opciones);
     } catch (error) {
       if (error instanceof ApiError) throw error;
-      if (error.name === "AbortError") {
-        throw new ApiError("La solicitud tardó demasiado. Verifica el servidor e inténtalo de nuevo.");
-      }
       throw new ApiError(
-        "No se pudo conectar con el servidor. Asegúrate de que el backend Flask esté en ejecución."
+        error?.mensaje || error?.message || "Ocurrió un error al procesar la solicitud local.",
+        error?.campo || null,
+        error?.estado || 400
       );
-    } finally {
-      window.clearTimeout(temporizador);
     }
   }
 
@@ -1429,8 +1401,8 @@
 
     $("#historialCount").textContent = String(total);
     $("#historialInfo").textContent = total
-      ? `${total} ${total === 1 ? "cálculo M/M/c guardado" : "cálculos M/M/c guardados"} en la base de datos.`
-      : "Los resultados M/M/c se guardan automáticamente en SQLite.";
+      ? `${total} ${total === 1 ? "cálculo M/M/c guardado" : "cálculos M/M/c guardados"} localmente en el navegador.`
+      : "Los resultados M/M/c se guardan localmente en el navegador.";
 
     const vacio = $("#historialVacio");
     const tabla = $("#historialTablaWrap");
