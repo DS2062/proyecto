@@ -676,7 +676,15 @@
       aplicarSimulacion(respuesta.simulacion);
       state.historialCargado = false;
       void cargarHistorial({ silent: true });
-      notificar("Simulación realizada y guardada correctamente.", "success");
+      if (respuesta.persistido === false) {
+        notificar(
+          "Simulación completada, pero el almacenamiento local está lleno: solo se conservará durante esta sesión. Elimina registros o reduce observaciones/variables para guardarla de forma permanente.",
+          "warning",
+          8000
+        );
+      } else {
+        notificar("Simulación realizada y guardada correctamente.", "success");
+      }
     } catch (error) {
       if (error.campo) {
         marcarErrorCampo(error.campo, error.message);

@@ -9,7 +9,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
-from flask import Flask, jsonify, request, send_from_directory
+from flask import Flask, jsonify, redirect, request, send_from_directory
 from flask_cors import CORS
 from werkzeug.exceptions import HTTPException
 
@@ -441,17 +441,24 @@ def create_app(test_config: dict[str, Any] | None = None) -> Flask:
     def inicio():
         return send_from_directory(FRONTEND_DIR, "inicio.html")
 
+    # Los módulos ahora usan recursos relativos (favicon, CSS, JS y navegación),
+    # por lo que deben servirse desde la raíz. Estas rutas «bonitas» se conservan
+    # solo por compatibilidad y redirigen al archivo correspondiente.
     @app.get("/modelos-de-colas")
     def modelos_de_colas():
-        return send_from_directory(FRONTEND_DIR, "index.html")
+        return redirect("/index.html", code=308)
 
     @app.get("/modelos-de-colas/mmc")
     def modelos_de_colas_mmc():
-        return send_from_directory(FRONTEND_DIR, "mmc.html")
+        return redirect("/mmc.html", code=308)
 
     @app.get("/simulacion-montecarlo")
     def simulacion_montecarlo():
-        return send_from_directory(FRONTEND_DIR, "montecarlo.html")
+        return redirect("/montecarlo.html", code=308)
+
+    @app.get("/restaurante")
+    def simulacion_restaurante():
+        return redirect("/restaurante.html", code=308)
 
     @app.get("/api/salud")
     def salud():
@@ -460,8 +467,8 @@ def create_app(test_config: dict[str, Any] | None = None) -> Flask:
                 "ok": True,
                 "servicio": "Simulab API",
                 "modulo": "analitico",
-                "modulos": ["analitico", "mmc", "montecarlo"],
-                "version": "1.2.0",
+                "modulos": ["analitico", "mmc", "montecarlo", "restaurante"],
+                "version": "1.3.0",
                 "timestamp": _ahora_iso(),
             }
         )

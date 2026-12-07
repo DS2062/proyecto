@@ -59,6 +59,10 @@
             </svg>
             <span class="btn-guia-texto">Guía</span>
           </button>
+          <button type="button" class="btn-tema" data-tema-toggle aria-label="Activar tema oscuro" aria-pressed="false" title="Cambiar a tema oscuro">
+            <span class="theme-toggle-icon theme-toggle-sun" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="2"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
+            <span class="theme-toggle-icon theme-toggle-moon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span>
+          </button>
         </div>
       </div>
     </nav>
@@ -578,20 +582,6 @@
   </div>
 
   <div class="toast-container position-fixed bottom-0 end-0 p-3" id="toastContainer" aria-live="polite" aria-atomic="true"></div>
-
-  <button class="theme-toggle no-print" type="button" data-tema-toggle aria-label="Activar tema oscuro" aria-pressed="false" title="Cambiar a tema oscuro">
-    <span class="theme-toggle-icon theme-toggle-sun" aria-hidden="true">
-      <svg viewBox="0 0 24 24" fill="none">
-        <circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="2"/>
-        <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-      </svg>
-    </span>
-    <span class="theme-toggle-icon theme-toggle-moon" aria-hidden="true">
-      <svg viewBox="0 0 24 24" fill="none">
-        <path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
-      </svg>
-    </span>
-  </button>
 
   <div class="modal fade" id="guiaRestaurante" tabindex="-1" aria-labelledby="guiaRestauranteTitulo" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-lg">

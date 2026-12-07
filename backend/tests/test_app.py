@@ -260,9 +260,9 @@ class ApiTests(unittest.TestCase):
         html = portada.get_data(as_text=True)
         self.assertIn("Simulab · Inicio", html)
         self.assertIn("Modelo de colas", html)
-        self.assertIn('href="/modelos-de-colas"', html)
+        self.assertIn('href="index.html"', html)
 
-        modulo = self.client.get("/modelos-de-colas")
+        modulo = self.client.get("/modelos-de-colas", follow_redirects=True)
         self.assertEqual(modulo.status_code, 200)
         html_modulo = modulo.get_data(as_text=True)
         self.assertIn("Configura el modelo", html_modulo)

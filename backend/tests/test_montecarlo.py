@@ -334,7 +334,7 @@ class ApiMontecarloTests(unittest.TestCase):
         )
 
     def test_pagina_montecarlo(self):
-        pagina = self.client.get("/simulacion-montecarlo")
+        pagina = self.client.get("/simulacion-montecarlo", follow_redirects=True)
         self.assertEqual(pagina.status_code, 200)
         html = pagina.get_data(as_text=True)
         self.assertIn("Configura la simulación", html)

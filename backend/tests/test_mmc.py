@@ -294,7 +294,7 @@ class ApiMMCTests(unittest.TestCase):
         self.assertEqual(respuesta.get_json()["campo"], "N")
 
     def test_pagina_mmc(self):
-        pagina = self.client.get("/modelos-de-colas/mmc")
+        pagina = self.client.get("/modelos-de-colas/mmc", follow_redirects=True)
         self.assertEqual(pagina.status_code, 200)
         html = pagina.get_data(as_text=True)
         self.assertIn("Configura el modelo", html)

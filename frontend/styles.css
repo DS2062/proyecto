@@ -27,7 +27,7 @@
   --ql-shadow-lg: 0 34px 78px -38px rgba(15, 23, 42, 0.4);
   --ql-font: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
   --ql-font-display: "Segoe UI Variable Display", "Segoe UI", system-ui, -apple-system, sans-serif;
-  --app-max-width: 1440px;
+  --app-max-width: 1680px;
   --app-gutter: 16px;
 }
 
@@ -37,7 +37,7 @@
 
 html {
   scroll-behavior: smooth;
-  font-size: 106.25%;
+  font-size: 110%;
 }
 
 body {
@@ -301,6 +301,51 @@ h1, h2, h3, h4 {
   height: 17px;
 }
 
+.btn-tema {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  min-height: 36px;
+  padding: 0;
+  color: #e0f2fe;
+  cursor: pointer;
+  background: rgba(6, 22, 52, 0.38);
+  border: 1px solid rgba(125, 211, 252, 0.28);
+  border-radius: 999px;
+  transition: color 140ms ease, background 140ms ease, border-color 140ms ease, box-shadow 140ms ease;
+}
+
+.btn-tema:hover,
+.btn-tema:focus-visible {
+  color: #fff;
+  background: rgba(8, 36, 82, 0.72);
+  border-color: rgba(125, 211, 252, 0.62);
+  box-shadow: 0 10px 24px -16px rgba(0, 0, 0, 0.85);
+}
+
+.btn-tema svg {
+  flex: 0 0 auto;
+  width: 18px;
+  height: 18px;
+}
+
+.btn-tema .theme-toggle-sun {
+  display: none;
+}
+
+[data-tema="oscuro"] .btn-tema {
+  color: #fbbf24;
+}
+
+[data-tema="oscuro"] .btn-tema .theme-toggle-sun {
+  display: block;
+}
+
+[data-tema="oscuro"] .btn-tema .theme-toggle-moon {
+  display: none;
+}
+
 .btn-nav {
   padding: 0.38rem 0.8rem;
   color: #e2e8f0;
@@ -326,6 +371,12 @@ h1, h2, h3, h4 {
   max-width: var(--app-max-width);
   padding-right: var(--app-gutter);
   padding-left: var(--app-gutter);
+}
+
+@media (min-width: 1920px) {
+  :root {
+    --app-max-width: 1840px;
+  }
 }
 
 .app-main {
@@ -2441,67 +2492,7 @@ h1, h2, h3, h4 {
   filter: invert(1) grayscale(1) brightness(1.7);
 }
 
-body.modal-open .theme-toggle {
-  visibility: hidden;
-  opacity: 0;
-  pointer-events: none;
-}
-
-/* --------------------------------------------------------------------------
-   Botón de tema
-   -------------------------------------------------------------------------- */
-
-.theme-toggle {
-  position: fixed;
-  bottom: max(1rem, env(safe-area-inset-bottom));
-  left: max(var(--app-gutter), calc((100% - var(--app-max-width)) / 2 + var(--app-gutter)));
-  z-index: 1100;
-  display: grid;
-  place-items: center;
-  width: 50px;
-  height: 50px;
-  padding: 0;
-  color: #fff;
-  cursor: pointer;
-  background: linear-gradient(135deg, #4f46e5, #312e81);
-  border: 1px solid rgba(199, 210, 254, 0.45);
-  border-radius: 50%;
-  box-shadow: 0 14px 32px -14px rgba(49, 46, 129, 0.9);
-  transition: transform 160ms ease, box-shadow 160ms ease, background 160ms ease;
-}
-
-.theme-toggle:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 18px 38px -14px rgba(49, 46, 129, 0.98);
-}
-
-.theme-toggle:active {
-  transform: translateY(0);
-}
-
-.theme-toggle svg {
-  width: 22px;
-  height: 22px;
-}
-
-.theme-toggle .theme-toggle-sun {
-  display: none;
-}
-
-[data-tema="oscuro"] .theme-toggle {
-  color: #fbbf24;
-  background: #111c31;
-  border-color: rgba(251, 191, 36, 0.35);
-  box-shadow: 0 12px 30px -12px rgba(0, 0, 0, 0.9);
-}
-
-[data-tema="oscuro"] .theme-toggle .theme-toggle-sun {
-  display: block;
-}
-
-[data-tema="oscuro"] .theme-toggle .theme-toggle-moon {
-  display: none;
-}
+/* El botón de tema vive ahora en la barra de navegación (.btn-tema). */
 
 @media (max-width: 359.98px) {
   .brand-copy {
@@ -2532,13 +2523,6 @@ body.modal-open .theme-toggle {
   .btn-guia-texto {
     display: none;
   }
-
-  .theme-toggle {
-    bottom: max(0.85rem, env(safe-area-inset-bottom));
-    left: var(--app-gutter);
-    width: 46px;
-    height: 46px;
-  }
 }
 
 /* ==========================================================================
@@ -2565,7 +2549,6 @@ body.modal-open .theme-toggle {
 
   .app-navbar,
   .report-actions,
-  .theme-toggle,
   .toast-container,
   .modal,
   .modal-backdrop,

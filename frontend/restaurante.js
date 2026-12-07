@@ -314,7 +314,14 @@
     if (tabReporte && window.bootstrap?.Tab) {
       window.bootstrap.Tab.getOrCreateInstance(tabReporte).show();
     }
-    notificar("Simulación detenida. Reporte generado y guardado localmente.", "success");
+    if (guardado.persistido === false) {
+      notificar(
+        "Reporte generado, pero el almacenamiento local está lleno: solo se conservará durante esta sesión. Elimina registros del historial para guardarlo de forma permanente.",
+        "warning"
+      );
+    } else {
+      notificar("Simulación detenida. Reporte generado y guardado localmente.", "success");
+    }
   }
 
   function reiniciarSimulacion() {

@@ -1501,6 +1501,11 @@
   }
 
   function leerColeccion(modulo) {
+    // Durante la sesión la memoria es la fuente autoritativa: conserva los
+    // datos completos aunque localStorage haya guardado una versión recortada.
+    if (memoria[modulo] && memoria[modulo].length > 0) {
+      return { items: memoria[modulo], nextId: memoria.seq[modulo] || 1 };
+    }
     try {
       if (typeof localStorage !== "undefined") {
         const raw = localStorage.getItem(claveStorage(modulo));
@@ -1515,25 +1520,53 @@
     return { items: memoria[modulo] || [], nextId: memoria.seq[modulo] || 1 };
   }
 
+  function recortarRegistro(item) {
+    // Elimina los campos pesados para que el resumen quepa en la cuota de
+    // localStorage. La versión completa se conserva en `memoria` durante la sesión.
+    const copia = { ...item };
+    if (Object.prototype.hasOwnProperty.call(copia, "_datos")) {
+      delete copia._datos;
+      copia._datos_omitidos = true;
+    }
+    if (Array.isArray(copia.variables)) {
+      copia.variables = copia.variables.map((v) =>
+        v && typeof v === "object" ? { ...v, tabla: null, tabla_info: null } : v
+      );
+    }
+    if (Array.isArray(copia.eventos)) {
+      delete copia.eventos;
+      copia.eventos_omitidos = true;
+    }
+    if (Array.isArray(copia.serieTemporal)) {
+      delete copia.serieTemporal;
+      copia.serie_temporal_omitida = true;
+    }
+    return copia;
+  }
+
   function guardarColeccion(modulo, col) {
     memoria[modulo] = col.items;
     memoria.seq[modulo] = col.nextId;
+
+    if (typeof localStorage === "undefined") {
+      return true;
+    }
+
     try {
-      if (typeof localStorage !== "undefined") {
-        localStorage.setItem(claveStorage(modulo), JSON.stringify(col));
-      }
+      localStorage.setItem(claveStorage(modulo), JSON.stringify(col));
+      return true;
     } catch {
-      // Si excede cuota (ej. Monte Carlo grande), conserva en memoria e intenta recortar datos de muestra.
-      if (modulo === "montecarlo" && col.items.length > 5) {
-        try {
-          const reducida = {
-            nextId: col.nextId,
-            items: col.items.slice(0, 5),
-          };
-          localStorage.setItem(claveStorage(modulo), JSON.stringify(reducida));
-        } catch {
-          // Solo en memoria
-        }
+      // Si excede la cuota (p. ej. Monte Carlo o Restaurante muy grandes),
+      // recorta los campos pesados y conserva al menos un resumen persistente.
+      try {
+        const reducida = {
+          nextId: col.nextId,
+          items: col.items.slice(0, 10).map(recortarRegistro),
+        };
+        localStorage.setItem(claveStorage(modulo), JSON.stringify(reducida));
+        return true;
+      } catch {
+        return false;
       }
     }
   }
@@ -1545,8 +1578,8 @@
     col.items.unshift(item);
     if (col.items.length > 40) col.items.length = 40;
     col.nextId = id + 1;
-    guardarColeccion(modulo, col);
-    return item;
+    const persistido = guardarColeccion(modulo, col);
+    return { ...item, persistido };
   }
 
   function listarRegistros(modulo, limite = 20, offset = 0) {
@@ -1681,6 +1714,7 @@
       return {
         ok: true,
         mensaje: "Simulación realizada y guardada localmente.",
+        persistido: guardado.persistido,
         simulacion: guardado,
       };
     }
